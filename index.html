@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Year’s Eve Bash 2027 · Hotel Himalayan Retreat, Manali</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Real lightweight QR code generator -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0d1b;
+    --bg-elev: #12152b;
+    --card: #161a33;
+    --card-hover: #1c2140;
+    --ink: #f5f2ea;
+    --mut: #9ca1c0;
+    --line: #282d52;
+    --gold: #e8b04a;
+    --gold-soft: rgba(232, 176, 74, 0.14);
+    --gold-ink: #141221;
+    --plum: #4d215f;
+    --ok: #38c172;
+    --ok-soft: rgba(56, 193, 114, 0.14);
+    --err: #ff6b57;
+    --err-soft: rgba(255, 107, 87, 0.12);
+    --radius: 14px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html {
+    background: #060710;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 50% 0%, #1c193a 0%, #060710 65%);
+    color: var(--ink);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+    overflow-x: hidden;
+  }
+
+  /* Top mode toggle */
+  .mode-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 13, 27, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mini {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .pill-switch {
+    display: inline-flex;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .pill-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--mut);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pill-switch button.active {
+    background: var(--gold);
+    color: var(--gold-ink);
+  }
+
+  /* Hero section with mountain SVG + bonfire glow */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 26px 20px 30px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 88%, rgba(232, 176, 74, 0.28) 0%, rgba(232, 176, 74, 0.06) 35%, transparent 65%),
+      linear-gradient(165deg, #121034 0%, #31174c 58%, #101326 100%);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bokeh {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 176, 74, 0.55) 0%, transparent 70%);
+    animation: floatUp 6s ease-in-out infinite alternate;
+  }
+
+  .b1 { width: 90px; height: 90px; left: 8%; top: 18%; opacity: 0.22; animation-duration: 7s; }
+  .b2 { width: 60px; height: 60px; right: 10%; top: 24%; opacity: 0.25; animation-duration: 5.5s; }
+  .b3 { width: 120px; height: 120px; left: 55%; bottom: -25px; opacity: 0.18; animation-duration: 8s; }
+
+  @keyframes floatUp {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-12px) scale(1.08); }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(232, 176, 74, 0.55);
+    background: rgba(11, 13, 27, 0.45);
+    border-radius: 99px;
+    padding: 4px 12px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    line-height: 1.08;
+    margin: 14px 0 8px;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .hero p {
+    margin: 3px 0;
+    color: #d9d5ec;
+    font-size: 14px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .chip {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+    border-radius: 99px;
+    padding: 5px 11px;
+    font-size: 12px;
+    color: #f5f2ea;
+  }
+
+  .urgency {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(11, 13, 27, 0.5);
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: 1px solid rgba(232, 176, 74, 0.3);
+  }
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff6b57;
+    box-shadow: 0 0 8px #ff6b57;
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  /* Progress stepper */
+  .bar-wrap { padding: 14px 16px 4px; }
+  .bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--mut);
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .bar-labels span.on { color: var(--gold); }
+  .bar { display: flex; gap: 6px; }
+  .bar i {
+    flex: 1;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--line);
+    transition: background 0.25s ease;
+  }
+  .bar i.on { background: var(--gold); }
+
+  /* Pages */
+  .pg { display: none; padding: 12px 16px; animation: fadeIn 0.25s ease; }
+  .pg.on { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 { font-size: 19px; margin: 8px 0 12px; letter-spacing: -0.01em; }
+  h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); margin: 18px 0 10px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+
+  .tk {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .tk:hover { background: var(--card-hover); }
+  .tk.sel {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(232, 176, 74, 0.12), var(--card));
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .tk-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tk b { font-size: 16px; color: #fff; }
+  .tk small { color: var(--mut); display: block; font-size: 13px; margin-top: 2px; }
+
+  .badge-pop {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--gold);
+    color: var(--gold-ink);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  .pr { font-weight: 700; font-size: 17px; color: var(--gold); white-space: nowrap; }
+
+  /* Quantity stepper */
+  .qty { display: flex; align-items: center; justify-content: space-between; }
+  .qty > span { font-size: 15px; font-weight: 600; }
+  .qty-ctrl { display: flex; align-items: center; gap: 14px; }
+  .qty button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qty button:active { transform: scale(0.94); }
+  .qty b { min-width: 22px; text-align: center; font-size: 17px; }
+
+  /* Add-on cards */
+  .addon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .addon-left { display: flex; align-items: center; gap: 12px; }
+  .addon input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .addon b { font-size: 14px; display: block; color: #fff; }
+  .addon small { font-size: 12px; color: var(--mut); }
+  .addon .pr { font-size: 14px; color: var(--ink); }
+  .addon.sel { border-color: var(--gold); background: rgba(232, 176, 74, 0.08); }
+
+  /* Forms */
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mut);
+    margin: 12px 0 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  label:first-of-type { margin-top: 2px; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"] {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    color: var(--ink);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus,
+  input[type="tel"]:focus,
+  input[type="email"]:focus {
+    border-color: var(--gold);
+  }
+
+  .promo-row { display: flex; gap: 8px; }
+  .promo-row button {
+    padding: 0 16px;
+    border: 1px solid var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .promo-msg { font-size: 12px; margin-top: 6px; min-height: 16px; }
+  .promo-msg.ok { color: var(--ok); }
+  .promo-msg.bad { color: var(--err); }
+
+  .check-line {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .check-line input {
+    margin-top: 2px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .err { color: var(--err); font-size: 13px; min-height: 18px; margin-top: 8px; font-weight: 500; }
+
+  /* Review & payment */
+  .timer {
+    background: var(--gold-soft);
+    border: 1px solid rgba(232, 176, 74, 0.35);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .timer.expired {
+    background: var(--err-soft);
+    border-color: rgba(255, 107, 87, 0.4);
+    color: var(--err);
+  }
+  .timer button.reset-hold {
+    background: var(--gold);
+    color: var(--gold-ink);
+    border: 0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; color: #dfe1f0; }
+  .row.disc { color: var(--ok); }
+  .row.t {
+    border-top: 1px dashed var(--line);
+    margin-top: 8px;
+    padding-top: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    color: #fff;
+  }
+
+  .pay {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .pay-left { display: flex; align-items: center; gap: 10px; }
+  .pay.sel {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .pay-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: rgba(56, 193, 114, 0.16);
+    color: var(--ok);
+  }
+
+  /* Confirmation Ticket */
+  .ok-banner {
+    background: var(--ok-soft);
+    border: 1px solid rgba(56, 193, 114, 0.35);
+    color: var(--ok);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .ticket {
+    background: var(--card);
+    border: 1px solid rgba(232, 176, 74, 0.4);
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .ticket .top {
+    background: linear-gradient(155deg, #17143f 0%, #4d215f 100%);
+    color: #fff;
+    padding: 20px 16px;
+    position: relative;
+  }
+  .ticket .top::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    border-bottom: 2px dashed rgba(232, 176, 74, 0.35);
+  }
+  .ticket .bd { padding: 20px 16px; }
+  .qr-box {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  }
+  .ticket-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+    text-align: left;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12px;
+  }
+  .ticket-meta span { color: var(--mut); display: block; font-size: 11px; }
+  .ticket-meta b { color: #fff; font-size: 13px; }
+
+  .action-row { display: flex; gap: 8px; margin-top: 12px; }
+  .action-row button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Staff Gate View */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-card b { font-size: 22px; display: block; color: #fff; }
+  .stat-card span { font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-card.ok b { color: var(--ok); }
+  .stat-card.gold b { color: var(--gold); }
+
+  .scan-result {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 10px;
+    display: none;
+  }
+  .scan-result.show { display: block; }
+  .scan-result.success { background: var(--ok-soft); border: 1px solid rgba(56, 193, 114, 0.4); color: var(--ok); }
+  .scan-result.warn { background: var(--gold-soft); border: 1px solid rgba(232, 176, 74, 0.4); color: var(--gold); }
+  .scan-result.fail { background: var(--err-soft); border: 1px solid rgba(255, 107, 87, 0.4); color: var(--err); }
+
+  .guest-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .guest-item:last-child { border-bottom: 0; }
+  .guest-item b { color: #fff; display: block; }
+  .guest-item small { color: var(--mut); }
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+  .status-pill.in { background: var(--ok-soft); color: var(--ok); }
+  .status-pill.wait { background: rgba(156, 161, 192, 0.14); color: var(--mut); }
+
+  /* Sticky bottom CTA */
+  .cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 13, 27, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+  }
+  .cta-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .cta .sm { font-size: 11px; color: var(--mut); line-height: 1.2; white-space: nowrap; }
+  .cta .sm b { display: block; font-size: 18px; color: #fff; }
+
+  button.go {
+    flex: 1;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f0be5e, #d7982c);
+    color: var(--gold-ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  button.go:active:not(:disabled) { transform: scale(0.98); }
+  button.go:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  button.bk {
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.bk:active { transform: scale(0.98); }
+
+  .spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(20, 18, 33, 0.25);
+    border-top-color: var(--gold-ink);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .mut { color: var(--mut); font-size: 12px; }
+  .note { text-align: center; font-size: 12px; color: var(--mut); padding: 12px 16px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2447;
+    border: 1px solid var(--gold);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 60;
+    white-space: nowrap;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Mode Switcher -->
+  <div class="mode-bar">
+    <div class="brand-mini">NYE · Manali ’27</div>
+    <div class="pill-switch" role="tablist">
+      <button id="tabGuest" class="active" onclick="switchMode('guest')">Guest Booking</button>
+      <button id="tabStaff" onclick="switchMode('staff')">Staff Gate View</button>
+    </div>
+  </div>
+
+  <!-- ================= GUEST BOOKING MODE ================= -->
+  <div id="guestView">
+    <div class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <div class="bokeh b1"></div>
+        <div class="bokeh b2"></div>
+        <div class="bokeh b3"></div>
+        <svg viewBox="0 0 480 180" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:70%;opacity:0.35">
+          <path d="M0,180 L0,120 L70,68 L130,108 L210,42 L295,112 L365,58 L430,102 L480,75 L480,180 Z" fill="#090b16"/>
+          <path d="M0,180 L0,140 L95,95 L180,132 L265,86 L345,126 L420,96 L480,130 L480,180 Z" fill="#0b0d1b"/>
+        </svg>
+      </div>
+      <div class="hero-content">
+        <span class="tag">Manali · 31 Dec 2026</span>
+        <h1>New Year’s Eve Bash 2027</h1>
+        <p>Hotel Himalayan Retreat, Old Manali</p>
+        <p style="color:#b8b4d1;font-size:13px">Doors open 8 PM · Countdown &amp; fireworks at midnight</p>
+        <div class="chips">
+          <span class="chip">🎧 Live DJ</span>
+          <span class="chip">🍽 Buffet Dinner</span>
+          <span class="chip">🔥 Bonfire</span>
+          <span class="chip">🎆 Fireworks</span>
+        </div>
+        <div class="urgency"><span class="dot-live"></span> Only <span id="spotsLeft">64</span> spots left</div>
+      </div>
+    </div>
+
+    <div class="bar-wrap">
+      <div class="bar-labels" id="barLabels">
+        <span class="on">1. Pass</span>
+        <span>2. Details</span>
+        <span>3. Pay</span>
+        <span>4. Ticket</span>
+      </div>
+      <div class="bar" id="bar">
+        <i class="on"></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <!-- Step 1: Pass & Add-ons -->
+    <div class="pg on" id="p0">
+      <h2>Choose your pass</h2>
+      <div id="ticketList"></div>
+
+      <div class="card qty">
+        <span>Number of passes</span>
+        <div class="qty-ctrl">
+          <button type="button" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+          <b id="qtyVal">1</b>
+          <button type="button" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <h3>Optional Add-ons</h3>
+      <div id="addonList"></div>
+
+      <p class="mut" style="margin-top:12px">
+        Free cancellation up to 7 days before. 21+ for alcohol service, valid Govt ID required at entry.
+      </p>
+    </div>
+
+    <!-- Step 2: Guest Details -->
+    <div class="pg" id="p1">
+      <h2>Guest details</h2>
+      <div class="card">
+        <label for="nm">Full name</label>
+        <input type="text" id="nm" placeholder="Aman Sharma" autocomplete="name">
+
+        <label for="ph">WhatsApp number (India)</label>
+        <input type="tel" id="ph" placeholder="98XXXXXXXX" maxlength="10" inputmode="numeric">
+
+        <label for="em">Email address</label>
+        <input type="email" id="em" placeholder="you@email.com" autocomplete="email">
+
+        <label for="promo">Promo code (optional · try MANALI10)</label>
+        <div class="promo-row">
+          <input type="text" id="promo" placeholder="MANALI10" style="text-transform:uppercase">
+          <button type="button" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="promo-msg" id="promoMsg"></div>
+
+        <label class="check-line">
+          <input type="checkbox" id="ag">
+          <span>I confirm all guests meet the age policy (18+ entry / 21+ for alcohol service) and will carry a valid Govt ID.</span>
+        </label>
+        <div class="err" id="er"></div>
+      </div>
+      <p class="mut">Your QR invite will be sent instantly to this WhatsApp number and email.</p>
+    </div>
+
+    <!-- Step 3: Review & Pay -->
+    <div class="pg" id="p2">
+      <h2>Review &amp; pay</h2>
+      <div class="timer" id="timerBox">
+        <span>Seats held for <b id="tm">10:00</b></span>
+      </div>
+
+      <div class="card" id="summaryCard"></div>
+
+      <h3>Select payment method</h3>
+      <div id="payMethods"></div>
+      <p class="mut">Mockup payment — no real money will be charged.</p>
+    </div>
+
+    <!-- Step 4: Digital Ticket -->
+    <div class="pg" id="p3">
+      <div class="ok-banner">✔ Booking confirmed &amp; invite generated</div>
+      <div class="ticket">
+        <div class="top">
+          <div style="font-size:11px;letter-spacing:0.14em;color:#d9d3ee;text-transform:uppercase">New Year’s Eve Bash 2027</div>
+          <div style="font-size:22px;font-weight:700;margin-top:6px" id="tkGuest">Guest Name</div>
+          <div id="tkTier" style="color:var(--gold);font-size:14px;font-weight:600;margin-top:2px"></div>
+        </div>
+        <div class="bd">
+          <div class="qr-box">
+            <div id="qr"></div>
+          </div>
+          <div class="mut" style="margin-top:10px">Scan this QR at the gate · Booking ID <b id="bid" style="color:#fff"></b></div>
+
+          <div class="ticket-meta">
+            <div><span>Date &amp; Time</span><b>31 Dec 2026 · 8 PM</b></div>
+            <div><span>Venue</span><b>Old Manali</b></div>
+            <div style="grid-column:span 2"><span>Add-ons &amp; Total Paid</span><b id="tkExtras">None</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="bk" onclick="downloadICS()">📅 Add to Calendar</button>
+        <button type="button" class="bk" onclick="shareTicket()">↗ Share</button>
+        <button type="button" class="bk" onclick="restartFlow()">↺ Restart</button>
+      </div>
+      <p class="note">WhatsApp &amp; email delivery is simulated. Try switching to <b>Staff Gate View</b> above to scan your Booking ID!</p>
+    </div>
+  </div>
+
+  <!-- ================= STAFF GATE VIEW ================= -->
+  <div id="staffView" style="display:none;padding:16px">
+    <h2 style="margin-top:4px">Gate Check-in Scanner</h2>
+    <p class="mut" style="margin-top:-6px;margin-bottom:14px">Live staff companion view for Hotel Himalayan Retreat</p>
+
+    <div class="stats-grid">
+      <div class="stat-card gold"><b id="stBooked">0</b><span>Booked</span></div>
+      <div class="stat-card ok"><b id="stChecked">0</b><span>Checked In</span></div>
+      <div class="stat-card"><b id="stRem">0</b><span>Remaining</span></div>
+    </div>
+
+    <div class="card">
+      <label for="scanInput" style="margin-top:0">Lookup or Scan Booking ID</label>
+      <div class="promo-row">
+        <input type="text" id="scanInput" placeholder="e.g. NYE84921" style="text-transform:uppercase">
+        <button type="button" onclick="checkInGuest()">Verify</button>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button type="button" class="bk" style="flex:1;padding:10px;font-size:12px" onclick="simulateLatestScan()">📷 Simulate QR Scan (Latest)</button>
+      </div>
+      <div id="scanResult" class="scan-result"></div>
+    </div>
+
+    <h3>Recent Guest List</h3>
+    <div class="card" id="guestListCard"></div>
+  </div>
+
+  <p class="note">Interactive mockup only. No real payments processed.</p>
+</div>
+
+<!-- Sticky Bottom CTA Bar -->
+<div class="cta" id="cta">
+  <div class="cta-inner">
+    <button type="button" class="bk" id="backBtn" onclick="nav(-1)" style="display:none">Back</button>
+    <span class="sm">Total (incl. GST)<b id="ctaTotal">₹0</b></span>
+    <button type="button" class="go" id="goBtn" onclick="nav(1)">Continue</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // ---- Data ----
+  const TICKETS = [
+    { id: "stag", n: "Stag Pass", d: "1 person · entry, buffet, 2 drinks", p: 2499 },
+    { id: "couple", n: "Couple Pass", d: "2 people · entry, buffet, 4 drinks", p: 3999, pop: true },
+    { id: "group", n: "Group of 4", d: "4 people · shared table, buffet, 8 drinks", p: 7999 },
+    { id: "vip", n: "VIP Bonfire Table", d: "Up to 6 · front table, bottle service", p: 14999 }
+  ];
+
+  const ADDONS = [
+    { id: "room", n: "1-Night Deluxe Room Stay", d: "Check-in 31 Dec · Breakfast included", p: 4500 },
+    { id: "shuttle", n: "Mall Road Shuttle Pickup", d: "Round-trip cab from Mall Road", p: 400 }
+  ];
+
+  const PAY_METHODS = [
+    { name: "UPI (GPay, PhonePe, Paytm)", badge: "Recommended" },
+    { name: "Credit / Debit Card", badge: "" },
+    { name: "Netbanking", badge: "" }
+  ];
+
+  // Mock database of bookings for Staff Gate View
+  let bookingsDB = [
+    { id: "NYE41208", name: "Rohan Verma", tier: "Couple Pass × 1", checkedIn: true, time: "8:12 PM" },
+    { id: "NYE55931", name: "Meera Nair", tier: "Group of 4 × 1", checkedIn: false, time: null },
+    { id: "NYE73014", name: "Kabir Singh", tier: "Stag Pass × 2", checkedIn: false, time: null }
+  ];
+
+  // ---- State ----
+  let step = 0;
+  let selectedTicket = 1; // Default Couple Pass
+  let qty = 1;
+  let selectedAddons = {};
+  let promoApplied = false;
+  let payMethod = 0;
+  let timer = null;
+  let secs = 600;
+  let timerExpired = false;
+  let lastBooking = null;
+
+  // ---- Helpers ----
+  function fmtINR(n) {
+    return "₹" + Math.round(n).toLocaleString("en-IN");
+  }
+
+  function calcTotals() {
+    const passSub = TICKETS[selectedTicket].p * qty;
+    let addonSub = 0;
+    ADDONS.forEach(a => { if (selectedAddons[a.id]) addonSub += a.p; });
+    const rawSub = passSub + addonSub;
+    const discount = promoApplied ? Math.round(rawSub * 0.10) : 0;
+    const taxable = rawSub - discount;
+    const gst = Math.round(taxable * 0.18);
+    const fee = Math.round(taxable * 0.02);
+    const total = taxable + gst + fee;
+    return { passSub, addonSub, discount, gst, fee, total };
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._toastTmr);
+    window._toastTmr = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // ---- Render ----
+  function renderTickets() {
+    document.getElementById("ticketList").innerHTML = TICKETS.map((t, i) => `
+      <div class="card tk ${i === selectedTicket ? "sel" : ""}" onclick="pickTicket(${i})">
+        <div>
+          <div class="tk-title-row">
+            <b>${t.n}</b>
+            ${t.pop ? '<span class="badge-pop">Most Popular</span>' : ""}
+          </div>
+          <small>${t.d}</small>
+        </div>
+        <div class="pr">${fmtINR(t.p)}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderAddons() {
+    document.getElementById("addonList").innerHTML = ADDONS.map(a => {
+      const checked = !!selectedAddons[a.id];
+      return `
+        <label class="card addon ${checked ? "sel" : ""}">
+          <div class="addon-left">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleAddon('${a.id}', this.checked)">
+            <div>
+              <b>${a.n}</b>
+              <small>${a.d}</small>
+            </div>
+          </div>
+          <div class="pr">+${fmtINR(a.p)}</div>
+        </label>
+      `;
+    }).join("");
+  }
+
+  function renderSummary() {
+    const { passSub, addonSub, discount, gst, fee, total } = calcTotals();
+    const t = TICKETS[selectedTicket];
+    let rows = `<div class="row"><span>${t.n} × ${qty}</span><span>${fmtINR(passSub)}</span></div>`;
+    if (addonSub > 0) {
+      rows += `<div class="row"><span>Optional Add-ons</span><span>${fmtINR(addonSub)}</span></div>`;
+    }
+    if (discount > 0) {
+      rows += `<div class="row disc"><span>Promo (MANALI10 · 10% off)</span><span>−${fmtINR(discount)}</span></div>`;
+    }
+    rows += `<div class="row"><span>GST (18%)</span><span>${fmtINR(gst)}</span></div>`;
+    rows += `<div class="row"><span>Convenience fee (2%)</span><span>${fmtINR(fee)}</span></div>`;
+    rows += `<div class="row t"><span>Final Total</span><span>${fmtINR(total)}</span></div>`;
+    document.getElementById("summaryCard").innerHTML = rows;
+
+    document.getElementById("payMethods").innerHTML = PAY_METHODS.map((m, i) => `
+      <div class="pay ${i === payMethod ? "sel" : ""}" onclick="payMethod=${i};renderSummary()">
+        <div class="pay-left">
+          <span>${i === payMethod ? "◉" : "○"}</span>
+          <span>${m.name}</span>
+        </div>
+        ${m.badge ? `<span class="pay-badge">${m.badge}</span>` : ""}
+      </div>
+    `).join("");
+  }
+
+  function renderAll() {
+    renderTickets();
+    renderAddons();
+    renderSummary();
+    document.getElementById("qtyVal").textContent = qty;
+    const { total } = calcTotals();
+    document.getElementById("ctaTotal").textContent = fmtINR(total);
+    updateCTA();
+  }
+
+  function updateCTA() {
+    const cta = document.getElementById("cta");
+    const back = document.getElementById("backBtn");
+    const go = document.getElementById("goBtn");
+    const isGuest = document.getElementById("guestView").style.display !== "none";
+
+    if (!isGuest || step === 3) {
+      cta.style.display = "none";
+      return;
+    }
+    cta.style.display = "block";
+    back.style.display = step > 0 ? "block" : "none";
+
+    const { total } = calcTotals();
+    if (step === 2) {
+      go.textContent = `Pay ${fmtINR(total)}`;
+      go.disabled = timerExpired;
+    } else {
+      go.textContent = "Continue";
+      go.disabled = false;
+    }
+  }
+
+  function showStep() {
+    for (let i = 0; i < 4; i++) {
+      document.getElementById("p" + i).classList.toggle("on", i === step);
+    }
+    const bar = document.getElementById("bar").children;
+    const labels = document.getElementById("barLabels").children;
+    for (let i = 0; i < 4; i++) {
+      bar[i].className = i <= step ? "on" : "";
+      labels[i].className = i <= step ? "on" : "";
+    }
+    updateCTA();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ---- Interactions ----
+  function pickTicket(i) { selectedTicket = i; renderAll(); }
+  function changeQty(d) { qty = Math.max(1, Math.min(10, qty + d)); renderAll(); }
+  function toggleAddon(id, val) { selectedAddons[id] = val; renderAll(); }
+
+  function applyPromo() {
+    const code = document.getElementById("promo").value.trim().toUpperCase();
+    const msg = document.getElementById("promoMsg");
+    if (code === "MANALI10") {
+      promoApplied = true;
+      msg.textContent = "✔ 10% early-bird discount applied!";
+      msg.className = "promo-msg ok";
+    } else if (!code) {
+      promoApplied = false;
+      msg.textContent = "";
+    } else {
+      promoApplied = false;
+      msg.textContent = "Invalid code. Try MANALI10 for 10% off.";
+      msg.className = "promo-msg bad";
+    }
+    renderAll();
+  }
+
+  function nav(d) {
+    if (d > 0 && step === 1) {
+      const name = document.getElementById("nm").value.trim();
+      const phone = document.getElementById("ph").value.trim();
+      const email = document.getElementById("em").value.trim();
+      const agreed = document.getElementById("ag").checked;
+      let err = "";
+      if (name.length < 2) err = "Please enter your full name.";
+      else if (!/^[6-9]\d{9}$/.test(phone)) err = "Enter a valid 10-digit Indian mobile number.";
+      else if (!/\S+@\S+\.\S+/.test(email)) err = "Enter a valid email address.";
+      else if (!agreed) err = "Please confirm the age & Govt ID requirement.";
+      document.getElementById("er").textContent = err;
+      if (err) return;
+    }
+
+    if (d > 0 && step === 2) {
+      if (timerExpired) {
+        showToast("Session expired. Tap 'Hold again' first.");
+        return;
+      }
+      processPayment();
+      return;
+    }
+
+    step += d;
+    if (step === 2) startTimer();
+    renderAll();
+    showStep();
+  }
+
+  // ---- Countdown Timer ----
+  function startTimer() {
+    secs = 600;
+    timerExpired = false;
+    const box = document.getElementById("timerBox");
+    box.className = "timer";
+    box.innerHTML = '<span>Seats held for <b id="tm">10:00</b></span>';
+    clearInterval(timer);
+    updateCTA();
+
+    timer = setInterval(() => {
+      secs--;
+      if (secs <= 0) {
+        clearInterval(timer);
+        timerExpired = true;
+        box.className = "timer expired";
+        box.innerHTML = '<span>Session expired — seats released</span> <button type="button" class="reset-hold" onclick="startTimer()">Hold again</button>';
+        updateCTA();
+        return;
+      }
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      const tm = document.getElementById("tm");
+      if (tm) tm.textContent = `${m}:${s < 10 ? "0" : ""}${s}`;
+    }, 1000);
+  }
+
+  // ---- Payment & QR ----
+  function processPayment() {
+    const go = document.getElementById("goBtn");
+    go.disabled = true;
+    go.innerHTML = '<span class="spinner"></span> Processing payment…';
+
+    setTimeout(() => {
+      clearInterval(timer);
+      const id = "NYE" + Math.floor(10000 + Math.random() * 89999);
+      const name = document.getElementById("nm").value.trim();
+      const tierLabel = `${TICKETS[selectedTicket].n} × ${qty}`;
+      const addonNames = ADDONS.filter(a => selectedAddons[a.id]).map(a => a.n);
+      const { total } = calcTotals();
+
+      lastBooking = { id, name, tier: tierLabel, addons: addonNames, total };
+      bookingsDB.unshift({ id, name, tier: tierLabel, checkedIn: false, time: null });
+
+      document.getElementById("bid").textContent = id;
+      document.getElementById("tkGuest").textContent = name;
+      document.getElementById("tkTier").textContent = tierLabel;
+      document.getElementById("tkExtras").textContent =
+        (addonNames.length ? addonNames.join(", ") + " · " : "") + fmtINR(total) + " paid";
+
+      // Generate REAL scannable QR code
+      const qrEl = document.getElementById("qr");
+      qrEl.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrEl, {
+          text: id,
+          width: 170,
+          height: 170,
+          colorDark: "#0b0d1b",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        qrEl.textContent = id;
+      }
+
+      // Reduce urgency count slightly
+      const spots = document.getElementById("spotsLeft");
+      spots.textContent = Math.max(1, parseInt(spots.textContent, 10) - qty);
+
+      renderStaffView();
+      step = 3;
+      showStep();
+    }, 1400);
+  }
+
+  // ---- Ticket Actions ----
+  function downloadICS() {
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Hotel Himalayan Retreat//NYE 2027//EN",
+      "BEGIN:VEVENT",
+      "SUMMARY:New Year's Eve Bash 2027 - Manali",
+      "DTSTART:20261231T143000Z",
+      "DTEND:20261231T203000Z",
+      "LOCATION:Hotel Himalayan Retreat, Old Manali, Himachal Pradesh",
+      "DESCRIPTION:Booking ID: " + (lastBooking ? lastBooking.id : "NYE2027") + ". Doors open 8 PM.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "NYE-Bash-2027-Manali.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("Calendar invite (.ics) downloaded!");
+  }
+
+  function shareTicket() {
+    const text = lastBooking
+      ? `My pass for New Year's Eve Bash 2027 at Hotel Himalayan Retreat, Old Manali is booked! ID: ${lastBooking.id}`
+      : "Join me at New Year's Eve Bash 2027 in Old Manali!";
+    if (navigator.share) {
+      navigator.share({ title: "NYE Bash 2027 · Manali", text }).catch(() => {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Booking details copied to clipboard!"));
+    } else {
+      showToast("Booking ID copied: " + (lastBooking ? lastBooking.id : "NYE2027"));
+    }
+  }
+
+  function restartFlow() {
+    step = 0;
+    selectedAddons = {};
+    promoApplied = false;
+    qty = 1;
+    document.getElementById("promo").value = "";
+    document.getElementById("promoMsg").textContent = "";
+    document.getElementById("er").textContent = "";
+    renderAll();
+    showStep();
+  }
+
+  // ---- Mode Switch & Staff Gate View ----
+  function switchMode(mode) {
+    const isGuest = mode === "guest";
+    document.getElementById("guestView").style.display = isGuest ? "block" : "none";
+    document.getElementById("staffView").style.display = isGuest ? "none" : "block";
+    document.getElementById("tabGuest").classList.toggle("active", isGuest);
+    document.getElementById("tabStaff").classList.toggle("active", !isGuest);
+    if (!isGuest) renderStaffView();
+    updateCTA();
+  }
+
+  function renderStaffView() {
+    const total = bookingsDB.length;
+    const checked = bookingsDB.filter(b => b.checkedIn).length;
+    document.getElementById("stBooked").textContent = total;
+    document.getElementById("stChecked").textContent = checked;
+    document.getElementById("stRem").textContent = total - checked;
+
+    document.getElementById("guestListCard").innerHTML = bookingsDB.map(b => `
+      <div class="guest-item">
+        <div>
+          <b>${b.name} · <span style="color:var(--gold)">${b.id}</span></b>
+          <small>${b.tier}${b.time ? " · Checked in " + b.time : ""}</small>
+        </div>
+        <span class="status-pill ${b.checkedIn ? "in" : "wait"}">${b.checkedIn ? "Checked In ✓" : "Pending"}</span>
+      </div>
+    `).join("");
+  }
+
+  function checkInGuest(overrideId) {
+    const id = (overrideId || document.getElementById("scanInput").value).trim().toUpperCase();
+    const res = document.getElementById("scanResult");
+    if (!id) {
+      res.className = "scan-result show fail";
+      res.textContent = "Please enter or scan a Booking ID.";
+      return;
+    }
+
+    const found = bookingsDB.find(b => b.id === id);
+    if (!found) {
+      res.className = "scan-result show fail";
+      res.innerHTML = `✖ <b>${id}</b> not found. Invalid or fake pass.`;
+      return;
+    }
+    if (found.checkedIn) {
+      res.className = "scan-result show warn";
+      res.innerHTML = `⚠ Duplicate scan blocked! <b>${found.name}</b> (${found.id}) already checked in at ${found.time}.`;
+      return;
+    }
+
+    const now = new Date();
+    found.checkedIn = true;
+    found.time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    res.className = "scan-result show success";
+    res.innerHTML = `✔ Verified! <b>${found.name}</b> (${found.tier}) checked in at ${found.time}.`;
+    document.getElementById("scanInput").value = "";
+    renderStaffView();
+  }
+
+  function simulateLatestScan() {
+    const latest = bookingsDB[0];
+    document.getElementById("scanInput").value = latest.id;
+    checkInGuest(latest.id);
+  }
+
+  // Initialize
+  renderAll();
+  renderStaffView();
+</script>
+</body>
+</html>
